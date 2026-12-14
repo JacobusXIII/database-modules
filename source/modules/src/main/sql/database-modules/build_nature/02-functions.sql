@@ -27,23 +27,25 @@ LANGUAGE sql IMMUTABLE;
  * buffer_with_tolerance_inward
  * ----------------------------
  * Function to return a inward buffered geometry, based on the ae_buffer_with_tolerance function.
+ *
+ * Deviates from the $BODY$ convention due to use from multiple schemas.
+ * A RETURN body looks up names once, at creation.
  */
 CREATE OR REPLACE FUNCTION buffer_with_tolerance_inward (v_geometry geometry(MultiPolygon))
-	RETURNS geometry(MultiPolygon) AS
-$BODY$
-	SELECT nature.ae_buffer_with_tolerance(v_geometry, TRUE)
-$BODY$
-LANGUAGE sql IMMUTABLE;
+	RETURNS geometry(MultiPolygon)
+LANGUAGE sql IMMUTABLE
+	RETURN ae_buffer_with_tolerance(v_geometry, TRUE);
 
 
 /*
  * buffer_with_tolerance_outward
  * -----------------------------
  * Function to return a outward buffered geometry, based on the ae_buffer_with_tolerance function.
+ *
+ * Deviates from the $BODY$ convention due to use from multiple schemas.
+ * A RETURN body looks up names once, at creation.
  */
 CREATE OR REPLACE FUNCTION buffer_with_tolerance_outward (v_geometry geometry(MultiPolygon))
-	RETURNS geometry(MultiPolygon) AS
-$BODY$
-	SELECT nature.ae_buffer_with_tolerance(v_geometry, FALSE)
-$BODY$
-LANGUAGE sql IMMUTABLE;
+	RETURNS geometry(MultiPolygon)
+LANGUAGE sql IMMUTABLE
+	RETURN ae_buffer_with_tolerance(v_geometry, FALSE);

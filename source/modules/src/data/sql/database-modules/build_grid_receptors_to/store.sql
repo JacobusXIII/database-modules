@@ -13,7 +13,7 @@ SELECT system.store_query('grid.receptors_to_assessment_areas_non_robust_recepto
 			is_robust_intersect,
 			surface
 
-		FROM grid.receptors_to_assessment_areas_tolerance
+		FROM receptors_to_assessment_areas_tolerance
 
 		WHERE is_robust_intersect IS FALSE
 
@@ -34,7 +34,7 @@ SELECT system.store_query('grid.receptors_to_critical_deposition_areas_non_robus
 			surface,
 			receptor_habitat_coverage
 
-		FROM grid.receptors_to_critical_deposition_areas_tolerance
+		FROM receptors_to_critical_deposition_areas_tolerance
 
 		WHERE is_robust_intersect IS FALSE
 

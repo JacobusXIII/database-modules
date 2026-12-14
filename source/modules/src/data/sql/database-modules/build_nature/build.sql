@@ -4,12 +4,12 @@
 SELECT system.raise_notice('Build: buffered_*_geometries tables @ ' || timeofday());
 
 BEGIN;
-	INSERT INTO nature.buffered_assessment_areas_geometries (assessment_area_id, geometry)
+	INSERT INTO buffered_assessment_areas_geometries (assessment_area_id, geometry)
 	SELECT
 		assessment_area_id,
-		nature.buffer_with_tolerance_inward(geometry) AS geometry
+		buffer_with_tolerance_inward(geometry) AS geometry
 		
-		FROM nature.natura2000_areas
+		FROM natura2000_areas
 
 		ORDER BY assessment_area_id
 	;
@@ -17,11 +17,11 @@ COMMIT;
 
 
 BEGIN;
-	INSERT INTO nature.buffered_natura2000_directive_areas_geometries (natura2000_area_id, natura2000_directive_area_id, geometry)
+	INSERT INTO buffered_natura2000_directive_areas_geometries (natura2000_area_id, natura2000_directive_area_id, geometry)
 	SELECT
 		natura2000_area_id,
 		natura2000_directive_area_id,
-		nature.buffer_with_tolerance_inward(geometry) AS geometry
+		buffer_with_tolerance_inward(geometry) AS geometry
 
 		FROM natura2000_directive_areas
 
@@ -33,10 +33,10 @@ COMMIT;
 
 
 BEGIN;
-	INSERT INTO nature.buffered_habitat_areas_geometries (habitat_area_id, geometry)
+	INSERT INTO buffered_habitat_areas_geometries (habitat_area_id, geometry)
 	SELECT
 		habitat_area_id,
-		nature.buffer_with_tolerance_inward(geometry) AS geometry
+		buffer_with_tolerance_inward(geometry) AS geometry
 
 		FROM habitat_areas
 
